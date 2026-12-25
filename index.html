@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>备用入口 · Standby</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0;display:grid;place-items:center;min-height:100vh}main{max-width:640px;width:92%}a{display:flex;justify-content:space-between;padding:18px;margin:12px 0;background:#1e293b;color:#fff;border-radius:12px;text-decoration:none}small{color:#94a3b8}.ok{color:#4ade80}.bad{color:#f87171}</style><main><h1>备用入口</h1><p>Standby — 主站不可用时从这里进入。状态每 60 秒自动探测。</p><div id="list"></div><small id="t"></small></main><script>
+const sites=[['主站','https://kkys.qd.je/'],['Arena','https://kkys.qd.je/arena/'],['Jin','https://jin.kkys.qd.je/'],['老地址','https://ming.go.altare.global/']];
+const list=document.getElementById('list');
+sites.forEach(([n,u],i)=>{list.innerHTML+=`<a href="${u}"><span>${n}<br><small>${u}</small></span><b id="s${i}">探测中…</b></a>`});
+async function check(){for(let i=0;i<sites.length;i++){const el=document.getElementById('s'+i);try{const c=new AbortController();setTimeout(()=>c.abort(),8000);await fetch(sites[i][1],{mode:'no-cors',signal:c.signal});el.textContent='● 可达';el.className='ok'}catch(e){el.textContent='● 不可达';el.className='bad'}}document.getElementById('t').textContent='上次探测 '+new Date().toLocaleString()}
+check();setInterval(check,60000);
+</script></html>
